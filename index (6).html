@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DesignPad: get free credits</title>
+<meta name="description" content="DesignPad is the sketch-to-render workspace for architects. Join the beta and get free credits.">
+<meta name="theme-color" content="#FAF8F4">
+<meta property="og:title" content="DesignPad: see if it works in seconds">
+<meta property="og:description" content="The sketch-to-render workspace for architects. Beta is online now.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23FF5A1F'/%3E%3Cpath d='M50 4V58M44 50H96' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FAF8F4;--ink:#16181B;--or:#FF5A1F;--red:#E8402A;--mut:#6B6F76}
+[hidden]{display:none!important}
+body{margin:0;font:500 17px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg) radial-gradient(#d8d4cb 1.2px,transparent 1.4px) 0 0/28px 28px}
+main{max-width:560px;margin:0 auto;padding:20px 20px 56px}
+header{display:flex;align-items:center;gap:10px;font-weight:800;font-size:26px;letter-spacing:-.02em}
+.logo{width:46px;height:46px}
+.dot{display:inline-block;width:.2em;height:.2em;background:var(--or);margin-left:.05em}
+h1{font-size:clamp(40px,11.5vw,62px);line-height:1.1;letter-spacing:-.03em;margin:40px 0 6px;font-weight:500}
+.sel{position:relative;padding:0 .1em;outline:1.5px solid var(--ink);margin-left:.08em}
+.sel i{position:absolute;width:9px;height:9px;background:#fff;border:1.5px solid var(--ink)}
+.sel i:nth-child(1){top:-5px;left:-5px}.sel i:nth-child(2){top:-5px;left:calc(50% - 4px)}.sel i:nth-child(3){top:-5px;right:-5px}
+.sel i:nth-child(4){top:calc(50% - 4px);left:-5px}.sel i:nth-child(5){top:calc(50% - 4px);right:-5px}
+.sel i:nth-child(6){bottom:-5px;left:-5px}.sel i:nth-child(7){bottom:-5px;left:calc(50% - 4px)}.sel i:nth-child(8){bottom:-5px;right:-5px}
+.hl{display:inline-block;background:var(--or);padding:0 .18em;text-transform:uppercase;margin-top:.12em}
+.sc{width:62%;height:12px;display:block;margin:2px 0 0 4%}
+.tag{font-size:19px;color:#2b2e33;margin:18px 0 16px}
+.pill{display:inline-flex;gap:8px;align-items:center;background:var(--ink);color:#fff;border-radius:99px;padding:8px 16px;font-size:14px}
+.pill i{width:9px;height:9px;border-radius:50%;background:#22c55e}
+.card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:22px;box-shadow:6px 6px 0 var(--ink);margin:30px 0 60px}
+.card h2{margin:0 0 4px;font-size:24px;letter-spacing:-.02em}
+.card p{margin:0 0 14px;color:var(--mut);font-size:15px}
+label{display:block;font-weight:700;font-size:14px;margin-top:12px}
+input,select,textarea{width:100%;font:inherit;padding:12px 14px;margin:6px 0 4px;border:1.5px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visible{outline:3px solid rgba(255,90,31,.45);outline-offset:1px}
+summary{cursor:pointer;font-weight:700;margin-top:14px}
+summary small{font-weight:500;color:var(--mut)}
+.btn{display:block;width:100%;margin-top:18px;background:var(--or);color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:14px 20px;font:800 17px Figtree,system-ui,sans-serif;cursor:pointer;box-shadow:3px 3px 0 var(--ink);text-align:center;text-decoration:none}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{opacity:.6}
+.hp{position:absolute;left:-9999px}
+.err{color:var(--red);font-size:14px;min-height:1.3em;margin:10px 0 0!important}
+#code{font-size:30px;letter-spacing:.4em;text-align:center;font-weight:800}
+.lnk{font-size:14px;margin-top:12px!important}.lnk a{color:var(--ink)}
+.pad h2{font-size:30px;letter-spacing:-.02em;margin:0 0 6px;line-height:1.2}
+.pad mark{background:var(--or);padding:0 .15em}
+.pad>p{color:var(--mut);margin:0 0 4px}.pad .note{color:#2b2e33;margin:0 0 8px}.pad .sm{color:var(--mut);font-size:14px}#pv img{width:100%;border:2px solid var(--ink);border-radius:14px;margin-top:14px}#pv p{font-size:14px;color:#2b2e33;margin:8px 0 0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.sw{width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);padding:0;cursor:pointer}
+.sw.on{outline:3px solid var(--or);outline-offset:2px}
+.tools button:not(.sw){font:700 14px Figtree,system-ui,sans-serif;padding:7px 12px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
+.tools button.on{background:var(--ink);color:#fff}
+.tools input{width:90px;margin:0;padding:0;accent-color:var(--or)}
+canvas{display:block;width:100%;aspect-ratio:1/1;background:#fff radial-gradient(#e2ded6 1.2px,transparent 1.4px) 0 0/24px 24px;border:2px solid var(--ink);border-radius:14px;touch-action:none;cursor:crosshair}
+footer{margin-top:40px;color:var(--mut);font-size:14px}
+#demo{background:var(--red);color:#fff;font-size:13px;padding:6px 12px;text-align:center}
+</style>
+</head>
+<body>
+<div id="demo" hidden>Demo mode: SCRIPT_URL is empty, so nothing is saved or emailed yet. Any 6-digit code works.</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#FF5A1F"/><g stroke="#fff" fill="none" stroke-linecap="round"><path d="M50 8V57" stroke-width="2.2"/><path d="M49 14 49.7 56" stroke-width=".8"/><path d="M43 50H92" stroke-width="2.2"/><path d="M45 51C60 49.6 80 50.2 91 51" stroke-width=".8"/></g></symbol></svg>
+<main>
+<header><svg class="logo" role="img" aria-label="DesignPad logo"><use href="#lg"/></svg><span>DesignPad<span class="dot"></span></span></header>
+
+<h1>See if it <span class="sel">works<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><br><span class="hl">in seconds.</span></h1>
+<svg class="sc" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8C60 2 150 2 298 6M40 11C120 6 200 6 260 9" stroke="#E8402A" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+<p class="tag">The sketch-to-render workspace for architects.</p>
+<span class="pill"><i></i>Beta version <b>online now</b></span>
+
+<section class="card">
+  <form id="f" novalidate>
+    <h2>Get your free credits</h2>
+    <p>Verify your email and we'll set you up.</p>
+    <label for="n">Name</label><input id="n" name="name" required autocomplete="name" placeholder="Your name">
+    <label for="e">Email</label><input id="e" name="email" type="email" required autocomplete="email" placeholder="you@studio.com">
+    <details><summary>A little about you <small>(optional)</small></summary>
+      <label for="r">I am a</label>
+      <select id="r" name="role"><option value="">Prefer not to say</option><option>Architect</option><option>Interior designer</option><option>Student</option><option>Builder or contractor</option><option>Homeowner</option><option>Other</option></select>
+      <label for="i">Instagram handle</label><input id="i" name="insta" placeholder="@yourhandle">
+      <label for="u">What would you sketch first?</label><textarea id="u" name="use" rows="2"></textarea>
+    </details>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn">Get free credits</button>
+    <p class="err" id="msg" role="status"></p>
+  </form>
+
+  <form id="v" hidden>
+    <h2>Check your inbox</h2>
+    <p>We sent a 6-digit code to <b id="em"></b>.</p>
+    <input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000" aria-label="6-digit code">
+    <button class="btn">Verify email</button>
+    <p class="err" id="vm" role="status"></p>
+    <p class="lnk"><a href="#" id="rs">Resend code</a> &nbsp;|&nbsp; <a href="#" id="chg">Wrong email?</a></p>
+  </form>
+
+  <div id="ok" hidden>
+    <h2>You're verified</h2>
+    <p>We'll add your free credits to <b id="em2"></b>.</p>
+    <a id="app" class="btn" hidden>Open DesignPad</a>
+  </div>
+</section>
+
+<section class="pad">
+  <h2>Sketch a rough <mark>floor plan</mark>.</h2>
+  <p class="note"><b>We collect architectural drawings.</b> Draw rooms, walls and doors as roughly as you like, save the image, and post it on Instagram tagging <b class="hd">us</b>. When we spot it, we add 50 more credits to the email you signed up with.</p>
+  <p class="note sm">Add your Instagram handle in the sign-up form (under "A little about you") so we can match your post to your email. Your sketch stays in your browser. We only see it if you post it.</p>
+  <div class="tools"><span id="cols" style="display:contents"></span>
+    <input id="sz" type="range" min="3" max="18" value="7" aria-label="Brush size">
+    <button type="button" id="er">Eraser</button><button type="button" id="un">Undo</button><button type="button" id="cl">Clear</button><button type="button" id="sv">Save image</button>
+  </div>
+  <canvas id="cv" aria-label="Sketch pad"></canvas>
+  <div id="pv" hidden><img alt="Your saved sketch"><p></p></div>
+</section>
+<footer>DesignPad is in beta.</footer>
+</main>
+
+<script>
+/* ===== SET THESE TWO ===== */
+const CFG = {
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbykcUkyJGrnZGdBbbQpQsg-Bh9AZfFTu0L0m7FNn-7UZcZt-2poE3QI3Vb7SJL-n0ZshQ/exec",  // paste your Google Apps Script Web app URL here
+  HANDLE: "",    // your Instagram handle for the saved image footer, e.g. "@yourhandle"
+  APP_URL: ""      // optional: your DesignPad app link, shows an "Open DesignPad" button after verification
+};
+/* ========================= */
+const $ = s => document.querySelector(s);
+const show = id => ["f","v","ok"].forEach(k => $("#"+k).hidden = k !== id);
+let EMAIL = "", LAST = {};
+if (!CFG.SCRIPT_URL) $("#demo").hidden = false;
+if (CFG.APP_URL) { $("#app").href = CFG.APP_URL; $("#app").hidden = false; }
+
+async function api(d) {
+  if (!CFG.SCRIPT_URL) { await new Promise(r => setTimeout(r, 500)); return { ok: true }; }
+  const r = await fetch(CFG.SCRIPT_URL, { method: "POST", body: JSON.stringify(d) });
+  return r.json();
+}
+const busy = (b, on, t) => { b.disabled = on; if (t) b.textContent = t; };
+const WAIT = "Please wait 30 seconds before asking for another code.", FAIL = "Something went wrong. Please try again.";
+
+$("#f").onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target, b = f.querySelector(".btn"), m = $("#msg");
+  const d = Object.fromEntries(new FormData(f)); d.action = "signup";
+  if (!d.name.trim() || !/^\S+@\S+\.\S+$/.test(d.email.trim())) { m.textContent = "Add your name and a valid email."; return; }
+  busy(b, 1, "Sending code..."); m.textContent = "";
+  try {
+    const r = await api(d); if (!r.ok) throw r;
+    LAST = d; EMAIL = d.email.trim();
+    if (r.already) { $("#em2").textContent = EMAIL; show("ok"); } else { $("#em").textContent = EMAIL; show("v"); }
+  } catch (x) { m.textContent = x && x.error === "wait" ? WAIT : FAIL; }
+  busy(b, 0, "Get free credits");
+};
+
+$("#v").onsubmit = async e => {
+  e.preventDefault();
+  const b = e.target.querySelector(".btn"), m = $("#vm"), c = $("#code").value.trim();
+  if (!/^\d{6}$/.test(c)) { m.textContent = "Enter the 6-digit code."; return; }
+  busy(b, 1, "Checking..."); m.textContent = "";
+  try {
+    const r = await api({ action: "verify", email: EMAIL, code: c });
+    if (r.ok) { $("#em2").textContent = EMAIL; show("ok"); }
+    else m.textContent = r.error === "expired" ? "That code expired. Tap Resend code." : r.error === "tries" ? "Too many tries. Tap Resend code." : "That code doesn't match.";
+  } catch (x) { m.textContent = FAIL; }
+  busy(b, 0, "Verify email");
+};
+$("#rs").onclick = async e => {
+  e.preventDefault(); const m = $("#vm"); m.textContent = "";
+  try { const r = await api(LAST); m.textContent = r.ok ? "New code sent." : r.error === "wait" ? WAIT : FAIL; } catch (x) { m.textContent = FAIL; }
+};
+$("#chg").onclick = e => { e.preventDefault(); show("f"); };
+
+/* ---- Sketch pad: pen-and-ink chisel nib. Strokes live in a 1000x1000 space, so they redraw cleanly at any size ---- */
+(() => {
+  const cv = $("#cv"), x = cv.getContext("2d"), W = 1000, K = "dp_sketch2", NX = .7071, NY = -.7071;
+  let S = [], cur = null, col = "#16181B", er = false, last = 0;
+  try { S = JSON.parse(localStorage.getItem(K) || "[]"); } catch (e) {}
+  const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} };
+
+  // One segment of a stroke. Ink = flat nib held at 45 degrees; width follows pen pressure or drawing speed.
+  function seg(s, i) {
+    const b = s.p[i], o = .14 * s.w, a = i ? s.p[i-1] : [b[0] - o, b[1] - o, b[2]];
+    x.save();
+    if (s.e) {
+      x.globalCompositeOperation = "destination-out"; x.lineWidth = s.w * 3; x.lineCap = "round";
+      x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); x.restore(); return;
+    }
+    x.fillStyle = x.strokeStyle = s.c; x.lineJoin = "round"; x.lineWidth = Math.max(1.2, s.w * .22);
+    const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2));
+    for (let j = 0; j < n; j++) {
+      const t0 = j / n, t1 = (j + 1) / n,
+        x0 = a[0] + (b[0] - a[0]) * t0, y0 = a[1] + (b[1] - a[1]) * t0, h0 = s.w * (a[2] + (b[2] - a[2]) * t0) / 2,
+        x1 = a[0] + (b[0] - a[0]) * t1, y1 = a[1] + (b[1] - a[1]) * t1, h1 = s.w * (a[2] + (b[2] - a[2]) * t1) / 2;
+      x.beginPath(); x.moveTo(x0 + NX * h0, y0 + NY * h0); x.lineTo(x1 + NX * h1, y1 + NY * h1);
+      x.lineTo(x1 - NX * h1, y1 - NY * h1); x.lineTo(x0 - NX * h0, y0 - NY * h0); x.closePath(); x.fill(); x.stroke();
+    }
+    x.restore();
+  }
+  const redraw = () => { x.clearRect(0, 0, W, W); S.forEach(s => s.p.forEach((_, i) => seg(s, i))); };
+  function fit() {
+    const w = cv.getBoundingClientRect().width, d = window.devicePixelRatio || 1;
+    cv.width = cv.height = w * d; x.setTransform(cv.width / W, 0, 0, cv.width / W, 0, 0); redraw();
+  }
+  const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * W / r.width]; };
+
+  cv.onpointerdown = e => {
+    cv.setPointerCapture(e.pointerId); last = e.timeStamp;
+    const p = pt(e); p.push(1); cur = { c: col, w: +$("#sz").value, e: er, p: [p] }; S.push(cur); seg(cur, 0);
+  };
+  cv.onpointermove = e => {
+    if (!cur) return;
+    const q = pt(e), o = cur.p[cur.p.length - 1], d = Math.hypot(q[0] - o[0], q[1] - o[1]);
+    if (d < 1) return;
+    const v = d / Math.max(1, e.timeStamp - last); last = e.timeStamp;
+    const m = e.pointerType === "pen" && e.pressure ? .45 + e.pressure * .85 : Math.min(1.15, Math.max(.55, 1.2 - v * .45));
+    q.push(o[2] * .6 + m * .4); cur.p.push(q); seg(cur, cur.p.length - 1);
+  };
+  cv.onpointerup = cv.onpointercancel = () => { if (cur) { cur = null; save(); } };
+
+  const cols = ["#16181B", "#FF5A1F", "#E8402A", "#2F6BFF", "#1FA463"], box = $("#cols");
+  cols.forEach((c, i) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "sw" + (i ? "" : " on"); b.style.background = c; b.setAttribute("aria-label", "Colour " + c);
+    b.onclick = () => { col = c; er = false; $("#er").classList.remove("on"); box.querySelectorAll(".sw").forEach(s => s.classList.toggle("on", s === b)); };
+    box.appendChild(b);
+  });
+  $("#er").onclick = e => { er = !er; e.target.classList.toggle("on", er); };
+  $("#un").onclick = () => { S.pop(); redraw(); save(); };
+  $("#cl").onclick = () => { S = []; redraw(); save(); };
+
+  // Save: sketch on a dot grid, with the DesignPad logo, name and Instagram handle as a footer (1080x1350, feed-ready)
+  $("#sv").onclick = () => {
+    const Z = 1080, t = document.createElement("canvas"), c = t.getContext("2d"), hd = CFG.HANDLE, pv = $("#pv"), im = pv.querySelector("img");
+    if (!S.length) { im.hidden = true; pv.querySelector("p").textContent = "Draw your floor plan first."; pv.hidden = false; return; }
+    t.width = Z; t.height = 1350;
+    c.fillStyle = "#fff"; c.fillRect(0, 0, Z, Z);
+    c.fillStyle = "#e2ded6"; for (let i = 18; i < Z; i += 36) for (let j = 18; j < Z; j += 36) { c.beginPath(); c.arc(i, j, 1.6, 0, 7); c.fill(); }
+    c.drawImage(cv, 0, 0, Z, Z);
+    c.fillStyle = "#FAF8F4"; c.fillRect(0, Z, Z, 270); c.fillStyle = "#16181B"; c.fillRect(0, Z, Z, 4);
+    const cx = 130, cy = Z + 137, r = 66;
+    c.fillStyle = "#FF5A1F"; c.beginPath(); c.arc(cx, cy, r, 0, 7); c.fill();
+    c.strokeStyle = "#fff"; c.lineWidth = 4; c.lineCap = "round"; c.beginPath();
+    c.moveTo(cx, cy - r); c.lineTo(cx, cy + r * .17); c.moveTo(cx - r * .17, cy); c.lineTo(cx + r, cy); c.stroke();
+    c.fillStyle = "#16181B"; c.font = "800 62px Figtree, system-ui, sans-serif"; c.fillText("DesignPad", 230, cy - 4);
+    c.fillStyle = "#FF5A1F"; c.fillRect(230 + c.measureText("DesignPad").width + 4, cy - 17, 13, 13);
+    c.fillStyle = "#16181B"; c.font = "700 42px Figtree, system-ui, sans-serif"; c.fillText(hd || "Sketch-to-render for architects", 230, cy + 48);
+    t.toBlob(async b => {
+      const f = new File([b], "my-floor-plan.png", { type: "image/png" }), u = URL.createObjectURL(b);
+      im.src = u; im.hidden = false; pv.hidden = false;
+      pv.querySelector("p").textContent = "Saved. Post it on Instagram and tag " + (hd || "us") + " for 50 more credits. If it didn't download, press and hold the image to save it.";
+      if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === "AbortError") return; } }
+      const a = document.createElement("a"); a.download = f.name; a.href = u; a.click();
+    }, "image/png");
+  };
+  window.addEventListener("resize", fit); fit();
+})();
+document.querySelectorAll(".hd").forEach(e => e.textContent = CFG.HANDLE || "us");
+</script>
+</body>
+</html>
